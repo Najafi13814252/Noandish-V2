@@ -6,7 +6,7 @@ function MainLayout({ children }: LayoutProps<"/">) {
     <div>
         <Navbar />
 
-        <main>
+        <main className='mx-20'>
             {children}
         </main>
     </div>

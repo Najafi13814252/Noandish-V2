@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button"
 
 function Hero() {
   return (
-    <section className="relative flex lg:flex-row flex-col-reverse items-center justify-between pr-20 rounded-lg font-dana overflow-hidden">
+    <section className="relative flex lg:flex-row flex-col-reverse items-center justify-between pr-10 rounded-lg font-dana overflow-hidden">
       <div className="text-center lg:text-right">
         <div className="px-4 py-2 shadow rounded-full flex items-center gap-x-2 w-fit bg-white mb-4 dark:bg-slate-800">
           <span className="relative flex size-2.5">

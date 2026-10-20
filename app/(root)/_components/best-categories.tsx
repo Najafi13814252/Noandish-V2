@@ -4,7 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 
 function BestCategories() {
     return (
-        <section className="flex flex-col justify-center gap-10 text-gray-800 bg-teal-50 w-full py-10 px-4 md:px-8 dark:bg-transparent">
+        <section className="flex flex-col justify-center gap-10 text-gray-800 bg-teal-50 w-full rounded-4xl py-10 px-4 md:px-8 dark:bg-transparent">
             <div className="flex flex-col items-center gap-2">
                 <span className="font-heading text-primary text-2xl text-center dark:text-white">دسته‌بندی‌های برتر</span>
                 <p className="text-lg text-gray-500 text-center dark:text-gray-300">در چه زمینه‌ای میخواهید آموزش ببینید؟</p>
