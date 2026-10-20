@@ -2,15 +2,15 @@ import { Button } from "@/components/ui/button"
 import { Login, Search, ShoppingBag03Icon, User } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import Image from "next/image"
-// import { ModeToggle } from "../mode-toggle"
+import { ModeToggle } from "../mode-toggle"
 // import { getCurrentUser } from "@/lib/auth"
 import Link from "next/link"
 import { Suspense } from "react"
-// import Categories from "./categories"
+import Categories from "./categories"
 
 function Navbar() {
     return (
-        <nav className="flex items-center justify-between px-4 shadow bg-white/10 backdrop-blur-sm border border-white/20 rounded-full sticky top-5 z-50 mt-5 mx-20 dark:bg-background/10">
+        <nav className="flex items-center justify-between px-4 shadow bg-white/10 backdrop-blur-sm border border-white/20 rounded-full sticky top-5 z-50 mt-5 mx-18 dark:bg-background/10">
             <div className="flex items-center gap-4">
                 <div className="relative w-16 h-16">
                     <Image src="/logo.avif" fill alt="Logo" />
@@ -18,7 +18,7 @@ function Navbar() {
 
                 <ul className="flex items-center gap-4 text-primary">
                     <li>
-                        {/* <Categories /> */}
+                        <Categories />
                     </li>
                     <li>مسیر یادگیری</li>
                     <li>مقالات</li>
@@ -31,7 +31,7 @@ function Navbar() {
                     <HugeiconsIcon icon={Search} className="size-6 text-primary" />
                 </Button>
 
-                {/* <ModeToggle /> */}
+                <ModeToggle />
 
                 <Button variant="outline" size="icon-lg" className="border-primary/50">
                     <HugeiconsIcon icon={ShoppingBag03Icon} className="size-6 text-primary" />
