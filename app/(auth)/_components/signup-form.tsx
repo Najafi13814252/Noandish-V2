@@ -1,6 +1,6 @@
 'use client';
 
-import { signupAction } from '@/actions/auth';
+import { signupAction } from '@/app/actions/auth';
 import { Input } from '@/components/ui/input';
 import { LoaderIcon, ViewIcon, ViewOffIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
@@ -31,6 +31,7 @@ export default function SignupForm() {
                         <Input
                             id='name'
                             name='name'
+                            defaultValue={state?.values?.name ?? ''}
                             type="text"
                             placeholder="نام و نام خانوادگی"
                         />
@@ -43,6 +44,7 @@ export default function SignupForm() {
                         <Input
                             id='email'
                             name='email'
+                            defaultValue={state?.values?.email ?? ''}
                             type="text"
                             placeholder="ایمیل"
                         />
@@ -56,11 +58,25 @@ export default function SignupForm() {
                                 id='password'
                                 name='password'
                                 type={passType}
-                                placeholder="رمز عبور را وارد کنید"
+                                placeholder="رمز عبور"
                             />
                             <HugeiconsIcon icon={passType === 'password' ? ViewIcon : ViewOffIcon} className='text-gray-500 text-xl cursor-pointer absolute left-2' onClick={handlePassType} />
                         </div>
                         {state?.errors?.password && <p className='text-red-500 text-xs'>{state.errors?.password}</p>}
+                    </div>
+
+                    {/* تکرار رمز عبور*/}
+                    <div className='w-full flex flex-col items-start gap-1.5 relative'>
+                        <div className="flex items-center justify-between w-full">
+                            <Input
+                                id='confirmPassword '
+                                name='confirmPassword '
+                                type={passType}
+                                placeholder="تکرار رمز عبور"
+                            />
+                            <HugeiconsIcon icon={passType === 'password' ? ViewIcon : ViewOffIcon} className='text-gray-500 text-xl cursor-pointer absolute left-2' onClick={handlePassType} />
+                        </div>
+                        {state?.errors?.confirmPassword && <p className='text-red-500 text-xs'>{state.errors?.confirmPassword}</p>}
                     </div>
 
                     <Button className="w-full" type="submit">

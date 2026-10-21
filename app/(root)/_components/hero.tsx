@@ -29,7 +29,7 @@ function Hero() {
             <span className="text-lg font-medium cursor-pointer">مشاهده دوره‌ها</span>
           </Link>
 
-          <Link href="/courses" className={buttonVariants({ className: "text-primary! border-secondary! bg-background! hover:bg-secondary/5! dark:border-none! dark:text-teal-500! dark:bg-teal-500/10! hover:dark:bg-teal-500/20!", size: "lg" })}>
+          <Link href="/courses" className={buttonVariants({ className: "text-white! bg-primary! hover:bg-primary/90! dark:border-none! dark:text-teal-500! dark:bg-teal-500/10! hover:dark:bg-teal-500/20!", size: "lg" })}>
             <HugeiconsIcon icon={Directions01Icon} className="size-6" />
             <span className="text-lg font-medium cursor-pointer">مسیر یادگیری</span>
           </Link>

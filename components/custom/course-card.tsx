@@ -1,7 +1,7 @@
 import { type CourseType } from "@/data/courses"
 import { Card } from "../ui/card"
 
-import { BookOpen, Clock, GraduationCapIcon, Star } from "@hugeicons/core-free-icons"
+import { Chart03Icon, Clock, GaugeFreeIcons, GraduationCapIcon, Heart, Star } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import Image from "next/image"
@@ -9,14 +9,19 @@ import Link from "next/link"
 import { formatDuration } from "@/lib/formatDuration"
 
 
-function CourseCard({ id, imageUrl, title, discount, price, teacher}: CourseType) {
+function CourseCard({ id, imageUrl, title, discount, price, teacher }: CourseType) {
     return (
         <Card className="flex flex-col relative gap-2 border bg-white border-teal-200 shadow-teal-50 p-3 cursor-pointer transform transition-transform duration-200 hover:scale-105 dark:bg-gray-800 dark:border-gray-700 dark:shadow-none">
 
             {/* عکس دوره */}
-            <Link href={`/courses/${id}`}>
-                <Image src={imageUrl || '/images/img-1.webp'} width={400} height={250} className="w-full h-40 object-cover rounded-xl" loading="lazy" alt="Course_Image" />
-            </Link>
+            <div className="relative">
+                <div className="absolute right-2 top-2 bg-white/90 p-1 rounded-full hover:scale-110 cursor-pointer backdrop-blur-4xl duration-100">
+                    <HugeiconsIcon icon={Heart} className="text-red-400 size-5"/>
+                </div>
+                <Link href={`/courses/${id}`}>
+                    <Image src={imageUrl || '/images/img-1.webp'} width={400} height={250} className="w-full h-40 object-cover rounded-xl" loading="lazy" alt="Course_Image" />
+                </Link>
+            </div>
 
 
             <section className="flex flex-col gap-5">
@@ -31,18 +36,18 @@ function CourseCard({ id, imageUrl, title, discount, price, teacher}: CourseType
 
 
                 {/* جزئیات دوره */}
-                <div className="flex gap-2 text-xs font-medium">
-                    {/* <div className="flex items-center gap-1 whitespace-nowrap dark:text-gray-50">
-                        <HugeiconsIcon className="text-sky-500 size-5" icon={BookOpen} />
-                        <p>{73} درس</p>
-                    </div> */}
-                    <div className="flex items-center gap-1 whitespace-nowrap bg-green-500/9 px-2 py-1 rounded-full dark:text-gray-50">
-                        <HugeiconsIcon className="text-green-500/50 size-4.5" icon={GraduationCapIcon} />
-                        <p className="text-green-500">{(1124).toLocaleString('fa-ir')} دانشجو</p>
+                <div className="flex flex-wrap gap-2 text-sm font-medium">
+                    <div className="flex items-center gap-1 whitespace-nowrap bg-teal-500/10 px-2 py-1 rounded-full dark:text-gray-50">
+                        <HugeiconsIcon className="text-teal-500/50 size-5" icon={GraduationCapIcon} />
+                        <p className="text-teal-500">{1124} دانشجو</p>
                     </div>
-                    <div className="flex items-center gap-1 dark:text-gray-50 whitespace-nowrap bg-pink-500/9 px-2 py-1 rounded-full">
-                        <HugeiconsIcon className="text-pink-500/50 size-4.5" icon={Clock} />
-                        <p className="text-pink-500">{formatDuration(40000)}</p>
+                    <div className="flex items-center gap-1 dark:text-gray-50 whitespace-nowrap bg-teal-500/10 px-2 py-1 rounded-full">
+                        <HugeiconsIcon className="text-teal-500/50 size-5" icon={Clock} />
+                        <p className="text-teal-500">{formatDuration(40000)}</p>
+                    </div>
+                    <div className="flex items-center gap-1 dark:text-gray-50 whitespace-nowrap bg-teal-500/10 px-2 py-1 rounded-full">
+                        <HugeiconsIcon className="text-teal-500/50 size-5" icon={Chart03Icon} />
+                        <p className="text-teal-500">مقدماتی تا پیشرفته</p>
                     </div>
                 </div>
             </section>
@@ -54,7 +59,7 @@ function CourseCard({ id, imageUrl, title, discount, price, teacher}: CourseType
                     <span className="text-sm">{teacher.name ?? "علی احمدی"}</span>
                 </div>
 
-                <div className="flex gap-1">
+                {/* <div className="flex gap-1">
                     <p className="text-gray-500 text-sm relative top-0.5">({3.6})</p>
                     <div className="flex flex-row-reverse items-end">
                         {Array.from({ length: 5 }).map((_, index) => {
@@ -80,6 +85,10 @@ function CourseCard({ id, imageUrl, title, discount, price, teacher}: CourseType
                             )
                         })}
                     </div>
+                </div> */}
+                <div className="flex items-center gap-x-1">
+                    <span className="text-muted-foreground">(5)</span>
+                    <HugeiconsIcon icon={Star} className="size-4 text-yellow-400 fill-yellow-400" />
                 </div>
             </section>
 
