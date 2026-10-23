@@ -1,17 +1,19 @@
+import Footer from '@/components/custom/footer'
 import Navbar from '@/components/custom/navbar-templates/navbar'
 import { CardSliderProvider } from '@/context/card-slider-context'
-import React from 'react'
 
 function MainLayout({ children }: LayoutProps<"/">) {
   return (
-    <div>
+    <div className='mx-20 pb-10' >
       <Navbar />
       
       <CardSliderProvider>
-        <main className='mx-20'>
+        <main>
           {children}
         </main>
       </CardSliderProvider>
+
+      <Footer />
     </div>
   )
 }

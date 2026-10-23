@@ -10,7 +10,7 @@ import Categories from "./categories"
 
 function Navbar() {
     return (
-        <nav className="flex items-center justify-between px-4 shadow bg-white/10 backdrop-blur-sm border border-white/20 rounded-full sticky top-5 z-50 mt-5 mx-20 dark:bg-background/10">
+        <nav className="flex items-center justify-between px-4 shadow bg-white/10 backdrop-blur-sm border border-white/20 rounded-full sticky top-5 z-50 mt-5 dark:bg-background/10">
             <div className="flex items-center gap-4">
                 <div className="relative w-16 h-16">
                     <Image src="/logo.avif" fill alt="Logo" />

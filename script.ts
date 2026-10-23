@@ -22,24 +22,32 @@ async function main() {
     // console.log("Created Teacher:", teacher);
 
 
-    const course = await prisma.course.create({
+    const chapter = await prisma.chapter.create({
         data: {
-            title: 'آموزش HTML',
-            teacherId: 'ae4acef1-ac57-4576-9b07-b9338dad2f5c',
-        },
-        include: {
-            teacher: {
-                select: {
-                    user: {
-                        select: {
-                            name: true
+            title: 'معرفی دوره',
+            courseId: 'ef386cfe-92db-49f0-b56e-34b9a0eed4bf',
+            position: 0,
+            lessons: {
+                createMany: {
+                    data: [
+                        {
+                            title: "مقدمه",
+                            position: 0
+                        },
+                        {
+                            title: "توصیه و نکات برای یادگیری بهتر",
+                            position: 0
                         }
-                    }
+                    ]
                 }
             }
+
+        }, 
+        include: {
+            lessons: true
         }
     })
-    console.log("Created Course:", course);
+    console.log("Created chapter:", chapter);
 }
 
 main()

@@ -26,8 +26,6 @@ export default function Home() {
       </SectionHeader>
 
       <QuestionAccordion />
-
-      <Footer />
     </div>
   );
 }

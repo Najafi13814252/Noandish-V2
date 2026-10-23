@@ -28,7 +28,7 @@ function CourseCard({ id, imageUrl, title, discount, price, teacher }: CourseTyp
                 {/* عنوان دوره */}
 
                 <div className="flex items-center justify-between">
-                    <Link href={`/courses/${id}`}>
+                    <Link href={`/courses/${id}`} prefetch>
                         <p className="text-lg font-bold text-gray-800 dark:text-white">{title}</p>
                     </Link>
                     {/* <WishlistButton courseId={id} isWishlisted={isWishlisted} /> */}
@@ -59,33 +59,6 @@ function CourseCard({ id, imageUrl, title, discount, price, teacher }: CourseTyp
                     <span className="text-sm">{teacher.name ?? "علی احمدی"}</span>
                 </div>
 
-                {/* <div className="flex gap-1">
-                    <p className="text-gray-500 text-sm relative top-0.5">({3.6})</p>
-                    <div className="flex flex-row-reverse items-end">
-                        {Array.from({ length: 5 }).map((_, index) => {
-                            const fill = Math.max(0, Math.min(1, Number(3.6) - index))
-
-                            return (
-                                <div key={index} className="relative" dir="ltr">
-                                    <HugeiconsIcon
-                                        icon={Star}
-                                        className="size-4 text-gray-300 fill-gray-300"
-                                    />
-
-                                    <div
-                                        className="absolute inset-0 overflow-hidden"
-                                        style={{ width: `${fill * 100}%` }}
-                                    >
-                                        <HugeiconsIcon
-                                            icon={Star}
-                                            className="size-4 text-yellow-400 fill-yellow-400"
-                                        />
-                                    </div>
-                                </div>
-                            )
-                        })}
-                    </div>
-                </div> */}
                 <div className="flex items-center gap-x-1">
                     <span className="text-muted-foreground">(5)</span>
                     <HugeiconsIcon icon={Star} className="size-4 text-yellow-400 fill-yellow-400" />

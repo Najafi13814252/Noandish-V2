@@ -20,10 +20,10 @@ export async function getAllCourses() {
                 }
             }
         },
-        
+
     })
 
-    return courses.map(({teacher, ...course }) => {
+    return courses.map(({ teacher, ...course }) => {
         return {
             ...course,
             teacher: teacher.user
@@ -31,4 +31,76 @@ export async function getAllCourses() {
     })
 }
 
+export async function getCourseById(courseId: string) {
+    "use cache"
+
+    const course = await prisma.course.findUnique({
+        where: {
+            id: courseId
+        },
+        select: {
+            id: true,
+            imageUrl: true,
+            title: true,
+            price: true,
+            discount: true,
+            description: true,
+            teacher: {
+                select: {
+                    bio: true,
+                    expertise: true,
+                    user: {
+                        select: {
+                            name: true,
+                            avatar: true
+                        }
+                    }
+                }
+            },
+            category: {
+                select: {
+                    name: true
+                }
+            },
+            level: {
+                select: {
+                    name: true
+                }
+            },
+            chapters: {
+                select: {
+                    id: true,
+                    title: true,
+                    lessons: {
+                        select: {
+                            id: true,
+                            title: true,
+                            duration: true,
+                            isFree: true
+                        }
+                    }
+                }
+            }
+        }
+    })
+
+    const lessons = course?.chapters.flatMap((c) => c.lessons)
+    const chapters = course?.chapters.flatMap((c) => {
+        return {
+            id: c.id,
+            title: c.title,
+            lessons: c.lessons,
+        }
+    })
+
+    return {
+        ...course,
+        teacher: { ...course?.teacher.user, bio: course?.teacher.bio, expertise: course?.teacher.expertise },
+        lessonsCount: lessons?.length,
+        chapters,
+        totalDuration: lessons?.reduce((sum, l) => sum + (l.duration ?? 0), 0), // ثانیه
+    }
+}
+
 export type CourseType = Awaited<ReturnType<typeof getAllCourses>>[number]
+export type CourseByIdType = Awaited<ReturnType<typeof getCourseById>>
