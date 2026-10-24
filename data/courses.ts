@@ -102,5 +102,32 @@ export async function getCourseById(courseId: string) {
     }
 }
 
+export async function getLesson(lessonId: string) {
+    "use cache"
+    const lesson = await prisma.lesson.findUnique({
+        where: {
+            id: lessonId
+        },
+        select: {
+            id: true,
+            duration: true,
+            isFree: true,
+            isLock: true,
+            title: true,
+            videoUrl: true,
+            posterUrl: true,
+            chapter: {
+                select: {
+                    id: true,
+                    title: true
+                }
+            }
+        }
+    })
+
+    return lesson
+
+}
+
 export type CourseType = Awaited<ReturnType<typeof getAllCourses>>[number]
 export type CourseByIdType = Awaited<ReturnType<typeof getCourseById>>
