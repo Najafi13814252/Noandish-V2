@@ -1,6 +1,7 @@
 import { Suspense } from "react"
 import ChapterVideo from "./_components/chapter-video"
 import { getLesson } from "@/data/courses"
+import ChapterActions from "./_components/chapter-actions"
 
 function ChapterPage({ params }: { params: Promise<{ lessonId: string, courseId: string }> }) {
     return (
@@ -23,8 +24,10 @@ async function Lessons({ params }: { params: Promise<{ lessonId: string, courseI
             {/* ویدئوی جلسه */}
             <div className="w-3/4 space-y-12">
                 <ChapterVideo
-                    videoUrl={lesson?.videoUrl!}
+                    videoUrl={lesson?.videoUrl ?? '/videoTest.mp4'}
                 />
+                
+                <ChapterActions />
             </div>
 
             {/* آکاردئون جلسات */}
