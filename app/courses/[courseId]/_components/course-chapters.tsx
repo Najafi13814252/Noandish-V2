@@ -1,5 +1,4 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDuration } from "@/lib/formatDuration";
 import { BookOpen02Icon, LockIcon, PlayCircleIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -41,7 +40,7 @@ function chapters({ chapters, courseId }: chaptersProps) {
                                     <li key={lesson.id}>
                                         <Link
                                             prefetch
-                                            href={`/courses/${courseId}/chapters/${chapter.id}?lesson=${lesson.id}`}
+                                            href={`/courses/${courseId}/chapters/${lesson.id}`}
                                             className={cn(
                                                 "flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm no-underline! transition-colors",
                                                 !lesson.isFree

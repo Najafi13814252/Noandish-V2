@@ -15,6 +15,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@uploadthing/react": "^7.3.3",
+    "@vidstack/react": "^1.15.7",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.0",
