@@ -8,7 +8,7 @@ interface CourseDescriptionProps {
 function CourseDescription({ description }: CourseDescriptionProps) {
     return (
         <div className="space-y-4">
-            <span className="font-heading text-xl flex items-center gap-x-2 text-primary">
+            <span className="font-heading text-xl flex items-center gap-x-2 text-primary relative">
                 <HugeiconsIcon icon={File} className="size-7 text-primary/50"/>
                 توضیحات
             </span>

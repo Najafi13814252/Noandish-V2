@@ -4,8 +4,8 @@ import { HugeiconsIcon } from "@hugeicons/react"
 
 function CourseRate() {
     return (
-        <Card className="shadow-none! border-secondary/20 bg-secondary/10 dark:border-primary/20 dark:bg-primary/10">
-            <CardContent className="flex justify-between items-center">
+        <Card className="py-4! rounded-full border-secondary/20 bg-secondary/10 dark:border-primary/20 dark:bg-primary/10">
+            <CardContent className="flex justify-between items-center px-4!">
                 <HugeiconsIcon icon={StarCircleIcon} className="size-10 text-secondary dark:text-primary"/>
                 <div className="flex flex-col items-end gap-1">
                     <div className="flex flex-row-reverse items-end">

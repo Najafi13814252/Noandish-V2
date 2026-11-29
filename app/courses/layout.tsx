@@ -7,7 +7,7 @@ function CoursesLayout({ children }: { children: ReactNode }) {
         <div className='mx-20 pb-10'>
             <Navbar />
 
-            <main className="pb-20">
+            <main className="pb-20 max-w-6xl mx-auto">
                 {children}
             </main>
 

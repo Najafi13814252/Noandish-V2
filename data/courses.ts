@@ -95,7 +95,10 @@ export async function getCourseById(courseId: string) {
 
     return {
         ...course,
-        teacher: { ...course?.teacher.user, bio: course?.teacher.bio, expertise: course?.teacher.expertise },
+        teacher: { 
+            name: course?.teacher.user.name,
+            avatar: course?.teacher.user.avatar
+         },
         lessonsCount: lessons?.length,
         chapters,
         totalDuration: lessons?.reduce((sum, l) => sum + (l.duration ?? 0), 0), // ثانیه

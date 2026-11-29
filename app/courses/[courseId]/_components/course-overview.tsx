@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { formatDuration } from "@/lib/formatDuration"
-import { CalendarSync, Chart02Icon, Clock, PropertyNewIcon, Users } from "@hugeicons/core-free-icons"
+import { CalendarSync, Chart02Icon, Clock, CustomerSupportIcon, Folder, Users } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 interface CourseOverviewProps {
@@ -12,33 +12,41 @@ interface CourseOverviewProps {
 function CourseOverview({ duration, level }: CourseOverviewProps) {
 
     const overview = [
-        { id: 1, title: 'تعداد دانشجو', icon: Users, value: '1141 نفر' },
-        { id: 2, title: 'مدت زمان', icon: Clock, value: formatDuration(duration) },
-        { id: 3, title: 'سطح دوره', icon: Chart02Icon, value: level },
-        { id: 4, title: 'وضعیت دوره', icon: CalendarSync, value: 'تکمیل شده' }
+        { id: 1, title: 'زمان دوره', icon: Clock, value: formatDuration(duration) },
+        { id: 2, title: 'سطح دوره', icon: Chart02Icon, value: level },
+        { id: 3, title: 'پیش‌نیاز دوره', icon: Folder, value: 'ندارد' },
+        { id: 4, title: 'وضعیت دوره', icon: CalendarSync, value: 'تکمیل شده' },
+        { id: 5, title: 'پشتیبانی دوره', icon: CustomerSupportIcon, value: 'مادام‌العمر' },
     ]
 
     return (
-        <div className="space-y-4">
-            <span className="font-heading text-xl flex items-center gap-x-2 text-primary">
-                <HugeiconsIcon icon={PropertyNewIcon} className="size-7 text-primary/50" />
-                جزئیات
-            </span>
-
-            <div className="grid grid-cols-4 gap-x-8">
-                {overview.map(item => (
-                    <Card key={item.id} className="text-center border border-primary/20 shadow-none! dark:border-primary/20">
-                        <CardContent className="flex flex-col gap-y-2">
-                            <span className="text-muted-foreground text-sm">{item.title}</span>
-                            <div className="flex items-center gap-x-2 justify-center font-semibold text-primary">
-                                <HugeiconsIcon icon={item.icon} />
-                                <span>{item.value}</span>
+        <Card>
+            <CardContent className="space-y-4">
+                <ul className="text-muted-foreground text-sm space-y-6">
+                    {overview.map(item => (
+                        <li className="flex items-center gap-x-2 justify-between" key={item.id}>
+                            <div className="flex items-center gap-x-2">
+                                <HugeiconsIcon icon={item.icon} className="size-4" />
+                                <p>{item.title}: </p>
                             </div>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
-        </div>
+
+                            {item.value}
+                        </li>
+                    ))}
+                </ul>
+
+                <hr />
+
+                <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-x-2 text-muted-foreground">
+                        <HugeiconsIcon icon={Users} className="size-4" />
+                        <p>تعداد دانشجو:</p>
+                    </div>
+
+                    <p className="text-2xl font-bold text-primary">{1141}</p>
+                </div>
+            </CardContent>
+        </Card>
     )
 }
 
