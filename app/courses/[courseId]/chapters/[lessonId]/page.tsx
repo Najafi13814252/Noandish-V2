@@ -3,6 +3,7 @@ import ChapterVideo from "./_components/chapter-video"
 import { getLesson } from "@/data/courses"
 import ChapterActions from "./_components/chapter-actions"
 import { lessonNavigation } from "@/app/actions/lesson"
+import ChapterLessons from "./_components/chapter-lessons"
 
 function ChapterPage({ params }: { params: Promise<{ lessonId: string, courseId: string }> }) {
     return (
@@ -26,27 +27,42 @@ async function Lessons({ params }: { params: Promise<{ lessonId: string, courseI
 
 
     return (
-        <section className="w-full flex gap-x-4 mt-4">
-            {/* ویدئوی جلسه */}
-            <div className="w-3/4 space-y-12">
-                <ChapterVideo
-                    videoUrl={lesson?.videoUrl ?? '/videoTest.mp4'}
-                />
+        <section className="w-full mt-4 space-y-4">
 
-                {lesson && (
-                    <ChapterActions
-                        title={lesson.title}
-                        lessonId={lessonId}
-                        courseId={courseId}
-                        isFirst={!navigation.previousLessonId}
-                        isLast={!navigation.nextLessonId}
-                        currentIndex={navigation.currentIndex!}
-                    />
-                )}
+            {/* ویدئوی جلسه */}
+            <div className="w-full">
+                <ChapterVideo
+                    videoUrl={lesson?.videoUrl ?? "/videoTest.mp4"}
+                />
             </div>
 
-            {/* آکاردئون جلسات */}
-            <div className="w-1/4">
+            {/* اکشن‌ها و آکاردئون */}
+            <div className="w-full flex gap-x-4 items-start">
+
+                {/* اکشن‌های جلسه */}
+                <div className="flex-1 min-w-0">
+                    {lesson && (
+                        <ChapterActions
+                            title={lesson.title}
+                            lessonId={lessonId}
+                            courseId={courseId}
+                            isFirst={!navigation.previousLessonId}
+                            isLast={!navigation.nextLessonId}
+                            currentIndex={navigation.currentIndex!}
+                        />
+                    )}
+                </div>
+
+                {/* آکاردئون جلسات */}
+                <div className="w-1/3 shrink-0">
+                    {lesson && (
+                        <ChapterLessons
+                            courseId={courseId}
+                            currentLessonId={lessonId}
+                            currentChapterId={lesson.chapter.id}
+                        />
+                    )}
+                </div>
 
             </div>
         </section>

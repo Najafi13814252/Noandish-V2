@@ -55,6 +55,7 @@ function ChapterActions({ title, lessonId, courseId, isFirst, isLast, currentInd
             <CardContent className="flex justify-between items-center">
                 <Button
                     size="lg"
+                    variant="outline"
                     disabled={isPending || isLast}
                     onClick={() => navigateLesson("next")}
                     className="disabled:opacity-40 disabled:cursor-not-allowed"
@@ -63,7 +64,7 @@ function ChapterActions({ title, lessonId, courseId, isFirst, isLast, currentInd
                     بعدی
                 </Button>
 
-                <Button size="lg" variant="secondary">
+                <Button size="lg" variant="outline">
                     <HugeiconsIcon icon={Eye} />
                     این ویدئو را کامل مشاهده کردم
                 </Button>

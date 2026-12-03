@@ -95,10 +95,10 @@ export async function getCourseById(courseId: string) {
 
     return {
         ...course,
-        teacher: { 
+        teacher: {
             name: course?.teacher.user.name,
             avatar: course?.teacher.user.avatar
-         },
+        },
         lessonsCount: lessons?.length,
         chapters,
         totalDuration: lessons?.reduce((sum, l) => sum + (l.duration ?? 0), 0), // ثانیه
@@ -130,6 +130,39 @@ export async function getLesson(lessonId: string) {
 
     return lesson
 
+}
+
+export async function getCourseChapters(courseId: string) {
+    "use cache"
+
+    const chapters = await prisma.chapter.findMany({
+        where: {
+            courseId
+        },
+        orderBy: {
+            position: "asc"
+        },
+        select: {
+            id: true,
+            title: true,
+            position: true,
+            lessons: {
+                orderBy: {
+                    position: "asc"
+                },
+                select: {
+                    id: true,
+                    title: true,
+                    duration: true,
+                    isFree: true,
+                    isLock: true,
+                    position: true
+                }
+            }
+        }
+    })
+
+    return chapters
 }
 
 export type CourseType = Awaited<ReturnType<typeof getAllCourses>>[number]
