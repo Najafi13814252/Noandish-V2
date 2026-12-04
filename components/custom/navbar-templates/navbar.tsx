@@ -3,10 +3,10 @@ import { Login, Search, ShoppingBag03Icon, User } from "@hugeicons/core-free-ico
 import { HugeiconsIcon } from "@hugeicons/react"
 import Image from "next/image"
 import { ModeToggle } from "../mode-toggle"
-// import { getCurrentUser } from "@/lib/auth"
 import Link from "next/link"
 import { Suspense } from "react"
 import Categories from "./categories"
+import { getUser } from "@/lib/auth/dal"
 
 function Navbar() {
     return (
@@ -37,9 +37,9 @@ function Navbar() {
                     <HugeiconsIcon icon={ShoppingBag03Icon} className="size-6 text-primary" />
                 </Button>
 
-                {/* <Suspense fallback={<p>loading...</p>}>
+                <Suspense fallback={<p>loading...</p>}>
                     <AuthHandle />
-                </Suspense> */}
+                </Suspense>
             </div>
         </nav>
     )
@@ -47,27 +47,27 @@ function Navbar() {
 
 export default Navbar
 
-// async function AuthHandle() {
-//     const user = await getCurrentUser()
-//     return (
-//         <>
-//             {user ? (
-//                 <div className="hidden md:block">
+async function AuthHandle() {
+    const user = await getUser()
+    return (
+        <>
+            {user ? (
+                <div className="hidden md:block">
 
-//                     <Button variant="outline" size="icon-lg" className="border border-primary/50">
-//                         <Link href="/teacher/courses">
-//                             <HugeiconsIcon icon={User} className="size-6 text-primary" />
-//                         </Link>
-//                     </Button>
-//                 </div>
-//             ) : (
-//                 <Button size="lg">
-//                     <Link href="/login" className="flex gap-2 items-center">
-//                         <HugeiconsIcon icon={Login} className="size-5 rotate-180" />
-//                         ورود | ثبت‌نام
-//                     </Link>
-//                 </Button>
-//             )}
-//         </>
-//     )
-// }
+                    <Button variant="outline" size="icon-lg" className="border border-primary/50">
+                        <Link href="/teacher/courses">
+                            <HugeiconsIcon icon={User} className="size-6 text-primary" />
+                        </Link>
+                    </Button>
+                </div>
+            ) : (
+                <Button size="lg">
+                    <Link href="/login" className="flex gap-2 items-center">
+                        <HugeiconsIcon icon={Login} className="size-5 rotate-180" />
+                        ورود | ثبت‌نام
+                    </Link>
+                </Button>
+            )}
+        </>
+    )
+}

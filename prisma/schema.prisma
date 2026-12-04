@@ -57,6 +57,7 @@ model Course {
   reviews       Review[]
   payments      Payment[]
   chapters      Chapter[]
+  cartItems     CartItem[]
 
   @@index([teacherId])
 }
@@ -124,6 +125,27 @@ model Review {
   @@unique([userId, courseId])
 }
 
+model Cart {
+  id        String   @id @default(uuid())
+  userId    String   @unique @db.VarChar(100)
+  createdAt DateTime @default(now())
+
+  items CartItem[]
+}
+
+model CartItem {
+  id        String   @id @default(uuid())
+  cartId    String   @db.VarChar(100)
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  courseId  String   @db.VarChar(100)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([cartId, courseId])
+  @@index([cartId])
+  @@index([courseId])
+}
+
 model Payment {
   id String @id @default(uuid())
 
@@ -159,5 +181,3 @@ enum Role {
   USER
   TEACHER
 }
-
-
